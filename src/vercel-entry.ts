@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { createApp } from '../src/create-app';
+import { createApp } from './create-app';
 
 let appPromise: Promise<NestFastifyApplication> | undefined;
 
