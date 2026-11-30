@@ -34,7 +34,7 @@ Or `./start.sh` once Postgres is available.
 
 ## Stack
 
-NestJS on Fastify · TypeScript · Prisma 6 · Postgres · Helmet · Throttler · class-validator · Jest
+NestJS on Fastify · TypeScript · Prisma 6 · Postgres · Helmet · Throttler · class-validator · Jest · Vercel Function (`api/index.ts`)
 
 ## Tests
 
@@ -44,16 +44,17 @@ npm run build
 npm test                   # 16 unit tests; needs Node 24+
 ```
 
-## Deploy (Render)
+## Deploy (Vercel)
 
-`render.yaml` + `Dockerfile` define a free Web Service.
+`api/index.ts` is the serverless entry; `vercel.json` rewrites all paths to it (including Swagger at `/api/docs`).
 
-1. Create a free Postgres (Neon is fine) and copy its connection string.
-2. In Render: New → Blueprint → this repo → apply.
-3. Set `DATABASE_URL` on the service to that connection string (JWT secret is generated for you).
-4. After the first deploy, open `https://<your-service>.onrender.com/api/docs`.
+1. Create a Neon Postgres database and copy the connection string.
+2. Run migrations once against that database: `DATABASE_URL=... npx prisma migrate deploy`
+3. In Vercel: Add New → Project → import this GitHub repo.
+4. Set environment variables: `DATABASE_URL` (Neon), `JWT_SECRET` (long random string), optionally `JWT_EXPIRES_IN=15m`.
+5. Deploy. Open `https://<project>.vercel.app/api/docs`.
 
-The container runs `prisma migrate deploy` on boot. Free web services sleep when idle; the first request after sleep can take a minute.
+`postinstall` runs `prisma generate`. Prisma is built with the `rhel-openssl-3.0.x` binary for Vercel’s Node runtime.
 
 ## License
 
