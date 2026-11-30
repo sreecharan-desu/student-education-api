@@ -36,7 +36,7 @@ Or `./start.sh` once Postgres is available.
 
 ## Stack
 
-NestJS on Fastify · TypeScript · Prisma 6 · Postgres · Helmet · Throttler · class-validator · Jest · Vercel Function (`api/index.ts`)
+NestJS on Fastify · TypeScript · Prisma 6 · Postgres · Helmet · Throttler · class-validator · Jest · Vercel Function (`api/index.mjs`)
 
 ## Tests
 
@@ -48,7 +48,7 @@ npm test                   # 16 unit tests; needs Node 24+
 
 ## Deploy (Vercel)
 
-`api/index.ts` is the serverless entry; `vercel.json` rewrites all paths to it (including Swagger at `/api/docs`).
+`api/index.mjs` is the serverless entry; `vercel.json` rewrites all paths to it (including Swagger at `/api/docs`).
 
 1. Create a Neon Postgres database and copy the connection string.
 2. Run migrations once against that database: `DATABASE_URL=... npx prisma migrate deploy`

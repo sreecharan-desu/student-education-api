@@ -7,7 +7,7 @@
     }
   ],
   "functions": {
-    "api/index.mts": {
+    "api/index.mjs": {
       "maxDuration": 30,
       "includeFiles": "{prisma/**,node_modules/.prisma/**,node_modules/@prisma/client/**}"
     }
