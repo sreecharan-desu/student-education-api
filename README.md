@@ -5,7 +5,9 @@
 
 Backend for an AP SCERT class 6–10 learning app: JWT auth, a single aggregated dashboard call, plus tasks, subjects, progress, announcements, and bookmarks.
 
-Swagger (after deploy): `/api/docs` · Routes: `/api/v1/*`
+**Live:** https://student-education-api-sreecharan-desus-projects.vercel.app · Swagger: [/api/docs](https://student-education-api-sreecharan-desus-projects.vercel.app/api/docs) · Health: [/api/v1/health](https://student-education-api-sreecharan-desus-projects.vercel.app/api/v1/health)
+
+Swagger: `/api/docs` · Routes: `/api/v1/*`
 
 ## Endpoints overview
 
@@ -52,7 +54,7 @@ npm test                   # 16 unit tests; needs Node 24+
 2. Run migrations once against that database: `DATABASE_URL=... npx prisma migrate deploy`
 3. In Vercel: Add New → Project → import this GitHub repo.
 4. Set environment variables: `DATABASE_URL` (Neon), `JWT_SECRET` (long random string), optionally `JWT_EXPIRES_IN=15m`.
-5. Deploy. Open `https://<project>.vercel.app/api/docs`.
+5. Deploy. Open `https://student-education-api-sreecharan-desus-projects.vercel.app/api/docs`.
 
 `postinstall` runs `prisma generate`. Prisma is built with the `rhel-openssl-3.0.x` binary for Vercel’s Node runtime.
 
