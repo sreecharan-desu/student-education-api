@@ -1,41 +1,62 @@
 # student-education-api
 
-rest api for the ap scert class 6-10 student learning app (react native / expo).
+[![ci](https://github.com/sreecharan-desu/student-education-api/actions/workflows/ci.yml/badge.svg)](https://github.com/sreecharan-desu/student-education-api/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## features
+Backend for an AP SCERT class 6–10 learning app: JWT auth, a single aggregated dashboard call, plus tasks, subjects, progress, announcements, and bookmarks.
 
-- jwt auth with bcrypt hashing and rate-limited login
-- one aggregated dashboard call: profile, urgent tasks, continue learning, subject progress, weekly activity, announcements, bookmarks count
-- modular endpoints for tasks (with overdue status computed from due date), subjects, progress, announcements (idempotent mark-as-read) and bookmarks
-- student identity comes only from the jwt, so one student can't read another's data
-- swagger at `/api/docs`, all routes under `/api/v1`
+Swagger (after deploy): `/api/docs` · Routes: `/api/v1/*`
 
-## stack
+## Endpoints overview
 
-nestjs on fastify · typescript · prisma 6 · postgres · helmet + throttler · class-validator · jest
+| Area | Paths |
+|---|---|
+| Health | `GET /api/v1/health` |
+| Auth | `POST /api/v1/auth/login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/logout` |
+| Dashboard | `GET /api/v1/dashboard` (+ `/tasks`, `/subjects`, `/continue-learning`, `/progress`, `/announcements`, `/bookmarks`) |
+| Announcements | `PATCH /api/v1/announcements/:id/read` |
 
-## run locally
+Student identity comes from the JWT only, so one student cannot read another’s data.
 
-needs node, docker (for the `vidya-postgres` container) or a local postgres on 5432.
+## Run locally
+
+Needs Node 24+, and Postgres (Docker container `vidya-postgres` or any local instance on 5432).
 
 ```bash
-npm install
+npm ci
 cp .env.example .env
 npx prisma migrate dev
 npm run seed
-npm run dev              # starts postgres if stopped, prisma generate, hot reload
-npm run build && npm run start:prod
+npm run start:dev          # http://localhost:3000/api/docs
 ```
 
-seed logins: `student@vidya.local` / `Student@2026!` and `sita.r@vidya.local` / `Student@2026!`.
+Or `./start.sh` once Postgres is available.
 
-tests: `npm test` and `npm run test:e2e`.
+## Stack
 
-## env
+NestJS on Fastify · TypeScript · Prisma 6 · Postgres · Helmet · Throttler · class-validator · Jest
 
-copy `.env.example` to `.env`.
+## Tests
 
-## known issues
+```bash
+npm run lint
+npm run build
+npm test                   # 16 unit tests; needs Node 24+
+```
 
-- `npm run build` needs `DATABASE_URL` set (prisma generate).
-- jest needs the esm transform fixed before the suites run cleanly.
+## Deploy (Render)
+
+`render.yaml` + `Dockerfile` define a free Web Service.
+
+1. Create a free Postgres (Neon is fine) and copy its connection string.
+2. In Render: New → Blueprint → this repo → apply.
+3. Set `DATABASE_URL` on the service to that connection string (JWT secret is generated for you).
+4. After the first deploy, open `https://<your-service>.onrender.com/api/docs`.
+
+The container runs `prisma migrate deploy` on boot. Free web services sleep when idle; the first request after sleep can take a minute.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+Built by [SreeCharan Desu](https://www.sreecharandesu.in) · [more projects](https://www.sreecharandesu.in/work)
